@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Lab Admin Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar shell-width">
+      <div>
+        <p class="eyebrow">Admin Access</p>
+        <h2>Management Console</h2>
+      </div>
+      <nav class="nav-links compact-actions">
+        <a class="ghost-btn portal-link" href="index.html">Home</a>
+        <a class="ghost-btn portal-link" href="user.html">User Scanner</a>
+      </nav>
+    </header>
+
+    <section class="panel admin-auth-panel shell-width" id="adminAuthPanel">
+      <div class="panel-header">
+        <h3>Admin Sign-In</h3>
+        <span class="status-pill">Protected</span>
+      </div>
+      <form class="admin-auth-form" id="adminAuthForm">
+        <label for="adminKeyInput">Admin access key</label>
+        <div class="scan-input-row">
+          <input id="adminKeyInput" type="password" placeholder="Enter admin key" required>
+          <button class="primary-btn" type="submit">Unlock</button>
+        </div>
+        <p class="helper-text" id="adminAuthFeedback">Enter the admin key to open the console.</p>
+      </form>
+    </section>
+
+    <section class="hidden shell-width" id="adminWorkspace">
+      <nav class="panel admin-nav">
+        <a class="admin-nav-link active" href="admin.html">Home</a>
+        <a class="admin-nav-link" href="admin-create.html">Creation</a>
+        <a class="admin-nav-link" href="admin-view.html">View Data</a>
+        <a class="admin-nav-link" href="admin-transactions.html">Transactions</a>
+        <a class="admin-nav-link" href="admin-alerts.html">Alerts</a>
+        <button class="ghost-btn" id="logoutBtn" type="button">Log Out</button>
+      </nav>
+
+      <section class="admin-home-grid">
+        <article class="panel quick-card">
+          <p class="eyebrow">Create</p>
+          <h3>Register Users & Items</h3>
+          <p class="panel-copy">Add new lab members and components with RFID UIDs.</p>
+          <a class="primary-btn portal-link" href="admin-create.html">Go to Creation</a>
+        </article>
+        <article class="panel quick-card">
+          <p class="eyebrow">View</p>
+          <h3>Review Stored Data</h3>
+          <p class="panel-copy">Inspect registered users, items, and the current active scanner user.</p>
+          <a class="primary-btn portal-link" href="admin-view.html">Go to View</a>
+        </article>
+        <article class="panel quick-card">
+          <p class="eyebrow">Transactions</p>
+          <h3>Correct Scan Mistakes</h3>
+          <p class="panel-copy">Create, update, and delete transactions when scans happen incorrectly.</p>
+          <a class="primary-btn portal-link" href="admin-transactions.html">Go to Transactions</a>
+        </article>
+        <article class="panel quick-card">
+          <p class="eyebrow">Alerts</p>
+          <h3>Notify Admin</h3>
+          <p class="panel-copy">Send overdue alerts or select any transaction and trigger a message immediately.</p>
+          <a class="primary-btn portal-link" href="admin-alerts.html">Go to Alerts</a>
+        </article>
+      </section>
+    </section>
+  </div>
+
+  <script src="admin-common.js"></script>
+  <script src="admin-home.js"></script>
+</body>
+</html>

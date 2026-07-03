@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Transactions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar shell-width">
+      <div>
+        <p class="eyebrow">Admin Access</p>
+        <h2>Transaction Manager</h2>
+      </div>
+      <nav class="nav-links compact-actions">
+        <a class="ghost-btn portal-link" href="index.html">Home</a>
+        <a class="ghost-btn portal-link" href="user.html">User Scanner</a>
+      </nav>
+    </header>
+
+    <section class="panel admin-auth-panel shell-width" id="adminAuthPanel">
+      <div class="panel-header"><h3>Admin Sign-In</h3><span class="status-pill">Protected</span></div>
+      <form class="admin-auth-form" id="adminAuthForm">
+        <label for="adminKeyInput">Admin access key</label>
+        <div class="scan-input-row">
+          <input id="adminKeyInput" type="password" placeholder="Enter admin key" required>
+          <button class="primary-btn" type="submit">Unlock</button>
+        </div>
+        <p class="helper-text" id="adminAuthFeedback">Enter the admin key to manage transaction records.</p>
+      </form>
+    </section>
+
+    <section class="hidden shell-width" id="adminWorkspace">
+      <nav class="panel admin-nav">
+        <a class="admin-nav-link" href="admin.html">Home</a>
+        <a class="admin-nav-link" href="admin-create.html">Creation</a>
+        <a class="admin-nav-link" href="admin-view.html">View Data</a>
+        <a class="admin-nav-link active" href="admin-transactions.html">Transactions</a>
+        <a class="admin-nav-link" href="admin-alerts.html">Alerts</a>
+        <button class="ghost-btn" id="logoutBtn" type="button">Log Out</button>
+      </nav>
+
+      <section class="admin-grid no-top-margin">
+        <section class="panel full-span">
+          <div class="panel-header"><h3>Create or Correct Transactions</h3><span class="status-pill">Fix Wrong Scans</span></div>
+          <form class="admin-form compact-form" id="transactionAdminForm">
+            <label for="transactionUserSelect">User</label>
+            <select id="transactionUserSelect" name="user_id" required></select>
+            <label for="transactionItemSelect">Item</label>
+            <select id="transactionItemSelect" name="item_id" required></select>
+            <label for="transactionStatusSelect">Status</label>
+            <select id="transactionStatusSelect" name="status">
+              <option value="BORROWED">BORROWED</option>
+              <option value="RETURNED">RETURNED</option>
+            </select>
+            <button class="primary-btn" type="submit">Create Transaction</button>
+          </form>
+          <p class="helper-text admin-feedback" id="adminFeedback">Create, update, or delete transactions here.</p>
+        </section>
+
+        <section class="panel transaction-panel full-span">
+          <div class="panel-header"><h3>All Transactions</h3><span class="status-pill" id="transactionCountPill">0 records</span></div>
+          <div class="transaction-list" id="transactionsList"></div>
+        </section>
+      </section>
+    </section>
+  </div>
+
+  <script src="admin-common.js"></script>
+  <script src="admin-transactions.js"></script>
+</body>
+</html>
